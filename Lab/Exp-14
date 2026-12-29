@@ -1,0 +1,50 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+def function(x):
+    return x**2
+
+def derivative(x):
+    return 2*x
+
+x = 10
+learning_rate = 0.1
+iterations = 50
+
+x_values = []
+cost_values = []
+
+for i in range(iterations):
+    x_values.append(x)
+    cost_values.append(function(x))
+
+    gradient = derivative(x)
+    x = x - learning_rate * gradient
+
+print("Final value of x:", x)
+print("Minimum function value:", function(x))
+
+print("\nConvergence Analysis:")
+for i in range(0, iterations, 5):
+    print("Iteration:", i, "Cost:", cost_values[i])
+
+plt.figure(figsize=(8, 5))
+plt.plot(range(iterations), cost_values, marker='o')
+plt.xlabel("Number of Iterations")
+plt.ylabel("Cost Function Value")
+plt.title("Gradient Descent Convergence")
+plt.grid(True)
+plt.show()
+
+x_range = np.linspace(-10, 10, 100)
+y_range = function(x_range)
+
+plt.figure(figsize=(8, 5))
+plt.plot(x_range, y_range, label='f(x) = x²')
+plt.scatter(x_values, cost_values, color='red', label='Gradient Descent Steps')
+plt.xlabel("x")
+plt.ylabel("f(x)")
+plt.title("Gradient Descent Optimization")
+plt.legend()
+plt.grid(True)
+plt.show()
